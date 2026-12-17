@@ -1,0 +1,22 @@
+[project]
+name = "anti-mirror"
+version = "0.0.1"
+description = "A research harness that ends every question with an honest verdict."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2"]
+
+[project.optional-dependencies]
+claude = ["anthropic"]
+dev = ["pytest"]
+
+[project.scripts]
+anti-mirror = "antimirror.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["antimirror*"]

@@ -1,0 +1,26 @@
+# Which model plays which role. Swap providers here, not in code.
+# Pin versions so runs can be reproduced.
+
+[default]
+provider = "claude"
+model = "claude-opus-5-5"
+max_tokens = 16000
+
+[roles.triage]
+model = "claude-haiku-5-5"
+
+[roles.frame]
+model = "claude-sonnet-5-5"
+
+[roles.weigh]
+model = "claude-sonnet-5-5"
+
+# Attackers should outthink the proposer. If you add a second provider,
+# put the attack roles there so their errors aren't correlated.
+[roles.attack]
+model = "claude-opus-5-5"
+effort = "high"
+
+[roles.judge]
+model = "claude-opus-5-5"
+effort = "high"
